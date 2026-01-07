@@ -1,17 +1,1475 @@
-openapi: 3.0.0
+openapi: 3.0.3
 info:
-  title: Rest Countries API
-  description: API for managing REST countries
+  title: Entity Management API
+  description: API for managing Company and other entities
   version: 1.0.0
 
+servers:
+  - url: http://localhost:8080/api
+    description: Local server
+
 paths:
-  /hi:
+  /country:
     get:
-      summary: Testing get API
+      tags:
+        - Country
+      summary: Get all countries
+      operationId: getAllCountries
+      parameters:
+        - name: name
+          in: query
+          schema:
+            type: string
+          description: Filter by country name
+        - name: code
+          in: query
+          schema:
+            type: string
+          description: Filter by country code
+        - name: continent
+          in: query
+          schema:
+            type: string
+          description: Filter by continent
+        - name: currencyCode
+          in: query
+          schema:
+            type: string
+          description: Filter by currency code
+        - name: populationGt
+          in: query
+          schema:
+            type: integer
+          description: Population greater than value
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+          description: Page number
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+          description: Page size
       responses:
         '200':
-          description: successful
+          description: OK - Countries retrieved successfully
           content:
             application/json:
               schema:
-                type: string
+                type: array
+                items:
+                  $ref: '#/components/schemas/CountryDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - Country
+      summary: Add a new country
+      operationId: createCountry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CountryDTO'
+      responses:
+        '201':
+          description: Created - Country created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CountryDTO'
+        '400':
+          description: Bad Request - Invalid input data
+        '500':
+          description: Internal Server Error
+
+  /country/{id}:
+    get:
+      tags:
+        - Country
+      summary: Get country by ID
+      operationId: getCountryById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK - Country retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CountryDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+  /state:
+    get:
+      tags:
+        - State
+      summary: Get all states
+      operationId: getAllStates
+      parameters:
+        - name: countryId
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Filter states by country
+        - name: name
+          in: query
+          schema:
+            type: string
+          description: Filter by state name
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+          description: Page number
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+          description: Page size
+      responses:
+        '200':
+          description: OK - States retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StateDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - State
+      summary: Add a new state
+      operationId: createState
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StateDTO'
+      responses:
+        '201':
+          description: Created - State created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StateDTO'
+        '400':
+          description: Bad Request
+        '500':
+          description: Internal server error
+
+  /state/{id}:
+    get:
+      tags:
+        - State
+      summary: Get state by ID
+      operationId: getStateById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK - State retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StateDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+  /city:
+    get:
+      tags:
+        - City
+      summary: Get all cities
+      operationId: getAllCities
+      parameters:
+        - name: stateId
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Filter cities by state
+        - name: countryId
+          in: query
+          schema:
+            type: integer
+          description: Filter cities by country
+        - name: name
+          in: query
+          schema:
+            type: string
+          description: Filter by city name
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+          description: Page number
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+          description: Page size
+      responses:
+        '200':
+          description: OK - Cities retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CityDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - City
+      summary: Add a new city
+      operationId: createCity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CityDTO'
+      responses:
+        '201':
+          description: Created - City created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CityDTO'
+        '400':
+          description: Bad Request
+        '500':
+          description: Internal server error
+
+  /city/{id}:
+    get:
+      tags:
+        - City
+      summary: Get city by ID
+      operationId: getCityById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK - City retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CityDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+  /company:
+    get:
+      tags:
+        - Company
+      summary: Get all companies
+      operationId: getAllCompanies
+      parameters:
+        - name: filter[continent]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by continent
+        - name: filter[currencyCode]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by currency code
+        - name: filter[countryPopulation][gt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter by population greater than a value
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Sort by field
+        - name: page[limit]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Number of records per page
+        - name: page[offset]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Pagination offset
+        - name: name[equals]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Exact match of company name
+        - name: name[contains]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search companies where name contains the text
+        - name: name[startwith]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Start letter matching of company name
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompanyDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - Company
+      summary: Add a new company
+      operationId: createCompany
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyDTO'
+      responses:
+        '201':
+          description: Company created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyDTO'
+        '400':
+          description: Bad Request
+        '500':
+          description: Internal server error
+
+  /company/{id}:
+    get:
+      tags:
+        - Company
+      summary: Get company by ID
+      operationId: getCompanyById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    put:
+      tags:
+        - Company
+      summary: Update a company
+      operationId: updateCompany
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyDTO'
+      responses:
+        '200':
+          description: Company updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    delete:
+      tags:
+        - Company
+      summary: Delete company
+      operationId: deleteCompany
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+  /hospital:
+    get:
+      tags:
+        - Hospital
+      summary: Get all Hospitals Details
+      operationId: getAllHospital
+      parameters:
+        - name: filter[cityId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter Hospital by cityId
+        - name: filter[countryId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter Hospital by countryId
+        - name: filter[stateId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter Hospital by stateId
+        - name: filter[hospitalCategory]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter the hospital by category
+        - name: filter[hospitalName]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter the hospital by name
+        - name: filter[hospitalType]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter the hospital by hospital type
+        - name: filter[hospitalLocation]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter the hospital by location
+        - name: filter[rating][gt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter the hospital by rating
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Sort by field
+        - name: page[limit]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Number of data per page
+        - name: page[offset]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Pagination offset
+        - name: name[equals]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Exact match of hospital name
+        - name: name[contains]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search hospital name
+      responses:
+        '200':
+          description: Get all Hospital Details
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HospitalDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - Hospital
+      summary: Add Hospital Details
+      operationId: addHospitalDetails
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HospitalDTO'
+      responses:
+        '201':
+          description: Hospital details created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HospitalDTO'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /hospital/{id}:
+    get:
+      tags:
+        - Hospital
+      summary: Get hospital by id
+      operationId: getHospitalById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Get Hospital Details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HospitalDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    put:
+      tags:
+        - Hospital
+      summary: Update the Details
+      operationId: updateHospitalDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HospitalDTO'
+      responses:
+        '200':
+          description: Hospital Details Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HospitalDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    delete:
+      tags:
+        - Hospital
+      summary: Delete hospital details
+      operationId: deleteHospitalDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Hospital Details Deleted
+        '404':
+          description: Not Found
+        '500':
+          description: Internal server error
+
+  /exportItem:
+    get:
+      tags:
+        - ExportItems
+      summary: Get all export items
+      operationId: getExportItem
+      parameters:
+        - name: page[limit]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Number of records per page
+        - name: page[offset]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Page offset
+        - name: filter[exportItemName][contains]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search export item by name
+        - name: filter[category][equals]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by category
+        - name: filter[category][in]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Multiple categories separated by comma
+        - name: filter[revenue][gt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Revenue greater than
+        - name: filter[revenue][lt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Revenue less than
+        - name: filter[countryId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter by country ID
+        - name: filter[companyId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter by company ID
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Sort by field (use - for descending)
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ExportItemDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Export Items Not Found
+        '500':
+          description: Internal Server Error
+
+    post:
+      tags:
+        - ExportItems
+      summary: Add export items
+      operationId: addExportItems
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportItemDTO'
+      responses:
+        '201':
+          description: Successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportItemDTO'
+        '400':
+          description: Bad Request
+        '500':
+          description: Internal Server Error
+
+  /exportItem/{id}:
+    get:
+      tags:
+        - ExportItems
+      summary: Get export item by id
+      operationId: getExportItemId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportItemDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Export Item Not Found
+        '500':
+          description: Internal Server Error
+
+    put:
+      tags:
+        - ExportItems
+      summary: Update export item by id
+      operationId: updateExportItemId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportItemDTO'
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportItemDTO'
+        '400':
+          description: Bad Request
+        '404':
+          description: Export Item Not Found
+        '500':
+          description: Internal Server Error
+
+    delete:
+      tags:
+        - ExportItems
+      summary: Delete export item by id
+      operationId: deleteExportItemId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Export Item Not Found
+        '500':
+          description: Internal Server Error
+
+  /app:
+    get:
+      tags:
+        - App
+      summary: Get All App details using API query
+      operationId: getAllApps
+      parameters:
+        - name: filter[countryId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter apps by countryId
+        - name: filter[companyId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter apps by companyId
+        - name: filter[stateId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter apps by stateId
+        - name: filter[category]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter apps by category
+        - name: filter[supportedLanguage]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter apps by supportedLanguage
+        - name: filter[appInventedYear][gt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter apps by appInventedYear greater than
+        - name: filter[appInventedYear][lt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter apps by appInventedYear less than
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Sort apps by field
+        - name: page[limit]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: It limits the record
+        - name: page[offset]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: It shows particular page
+      responses:
+        '200':
+          description: Get All App Details
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - App
+      summary: Add App details
+      operationId: addAppDetails
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppDTO'
+      responses:
+        '201':
+          description: App Details Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppDTO'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /app/{id}:
+    get:
+      tags:
+        - App
+      summary: Get App by ID
+      operationId: getAppDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Get App Details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Data not Found
+        '500':
+          description: Internal server error
+
+    put:
+      tags:
+        - App
+      summary: Update App
+      operationId: updateAppDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppDTO'
+      responses:
+        '200':
+          description: App Details Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Data not Found
+        '500':
+          description: Internal server error
+
+    delete:
+      tags:
+        - App
+      summary: Delete App Details
+      operationId: deleteAppDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: App Details Deleted
+        '404':
+          description: Data not Found
+        '500':
+          description: Internal server error
+
+  /college:
+    get:
+      tags:
+        - College
+      summary: Get All College Details
+      operationId: getCollegeDetails
+      parameters:
+        - name: filter[cityId]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter Colleges by cityId
+        - name: name[startwith]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter Colleges by name starting with
+        - name: filter[collegeType]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter Colleges by collegeType
+        - name: filter[collegeCategory]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter Colleges by collegeCategory
+        - name: filter[establishedYear]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter Colleges by establishedYear
+        - name: filter[studentStrength][gt]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter Colleges by studentStrength greater than
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Sort Colleges by field
+        - name: page[limit]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: It limits the record
+        - name: page[offset]
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: It shows the particular page
+      responses:
+        '200':
+          description: Get All College Details
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CollegeDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - College
+      summary: Add College Details
+      operationId: addCollegeDetails
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollegeDTO'
+      responses:
+        '201':
+          description: College Details Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollegeDTO'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /college/{id}:
+    get:
+      tags:
+        - College
+      summary: Get college by id
+      operationId: getCollegeDetailsById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Get College Details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollegeDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Data Not Found
+        '500':
+          description: Internal server error
+
+    put:
+      tags:
+        - College
+      summary: Update College Details
+      operationId: updateCollegeDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollegeDTO'
+      responses:
+        '200':
+          description: College Details Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollegeDTO'
+        '400':
+          description: Bad request
+        '404':
+          description: Data Not Found
+        '500':
+          description: Internal server error
+
+    delete:
+      tags:
+        - College
+      summary: Delete College Details
+      operationId: deleteCollegeDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: College Details Deleted
+        '404':
+          description: Data Not Found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    CountryDTO:
+      type: object
+      properties:
+        countryId:
+          type: integer
+        callingCode:
+          type: string
+        countryName:
+          type: string
+        capital:
+          type: string
+        officialLanguage:
+          type: string
+        primeMinister:
+          type: string
+        currency:
+          type: string
+        currencyCode:
+          type: string
+        countryPopulation:
+          type: integer
+          format: int64
+        nationalGame:
+          type: string
+        governmentType:
+          type: string
+        islands:
+          type: integer
+        continent:
+          type: string
+        areaSquareKm:
+          type: number
+          format: float
+
+    StateDTO:
+      type: object
+      properties:
+        stateId:
+          type: integer
+        countryId:
+          type: integer
+        stateName:
+          type: string
+        chiefMinister:
+          type: string
+        capital:
+          type: string
+        numberOfDistricts:
+          type: integer
+          format: int64
+        famousFoods:
+          type: array
+          items:
+            type: string
+        statePopulation:
+          type: integer
+          format: int64
+        officialLanguage:
+          type: string
+        festivals:
+          type: array
+          items:
+            type: string
+        famousPlaces:
+          type: array
+          items:
+            type: string
+        pinCode:
+          type: string
+
+    CityDTO:
+      type: object
+      properties:
+        cityId:
+          type: integer
+        countryId:
+          type: integer
+        stateId:
+          type: integer
+        stateName:
+          type: string
+        cityPopulation:
+          type: integer
+          format: int64
+        pinCode:
+          type: string
+        numberOfSchools:
+          type: integer
+          format: int64
+        numberOfHospitals:
+          type: integer
+          format: int64
+        famousFoods:
+          type: array
+          items:
+            type: string
+        famousPlaces:
+          type: array
+          items:
+            type: string
+
+    CompanyDTO:
+      type: object
+      properties:
+        companyId:
+          type: integer
+        stateId:
+          type: integer
+        countryId:
+          type: integer
+        cityId:
+          type: integer
+        companyName:
+          type: string
+        contactNumber:
+          type: string
+        address:
+          type: string
+        modelMode:
+          type: string
+        rating:
+          type: integer
+        headquarters:
+          type: string
+        branchesCount:
+          type: integer
+        totalEmployees:
+          type: integer
+          format: int64
+        foundedYear:
+          type: integer
+        companyType:
+          type: string
+        website:
+          type: string
+        email:
+          type: string
+
+    HospitalDTO:
+      type: object
+      properties:
+        hospitalId:
+          type: integer
+        cityId:
+          type: integer
+        countryId:
+          type: integer
+        stateId:
+          type: integer
+        hospitalCategory:
+          type: string
+        hospitalName:
+          type: string
+        hospitalType:
+          type: string
+        hospitalLocation:
+          type: string
+        hospitalContact:
+          type: string
+        hospitalEmail:
+          type: string
+        rating:
+          type: integer
+
+    ExportItemDTO:
+      type: object
+      properties:
+        exportId:
+          type: integer
+        companyId:
+          type: integer
+        countryId:
+          type: integer
+        exportItemName:
+          type: string
+        revenue:
+          type: integer
+          format: int64
+        category:
+          type: string
+
+    AppDTO:
+      type: object
+      properties:
+        appId:
+          type: integer
+        countryId:
+          type: integer
+        stateId:
+          type: integer
+        cityId:
+          type: integer
+        companyId:
+          type: integer
+        appName:
+          type: string
+        appInventedYear:
+          type: integer
+        companyName:
+          type: string
+        countryName:
+          type: string
+        releasedYear:
+          type: integer
+        description:
+          type: string
+        category:
+          type: string
+        supportedLanguage:
+          type: array
+          items:
+            type: string
+
+    CollegeDTO:
+      type: object
+      properties:
+        collegeId:
+          type: integer
+        cityId:
+          type: integer
+        stateId:
+          type: integer
+        countryId:
+          type: integer
+        name:
+          type: string
+        collegeType:
+          type: string
+        studentStrength:
+          type: integer
+        collegeCategory:
+          type: string
+        establishedYear:
+          type: integer
+        website:
+          type: string
+        email:
+          type: string
+        phoneNumber:
+          type: string
+        location:
+          type: string

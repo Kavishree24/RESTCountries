@@ -71,7 +71,15 @@
 				<optional>true</optional>
 			</dependency>
 
-			<!-- Test -->
+		<!-- Fix for org.openapitools.jackson.nullable.JsonNullable -->
+		<dependency>
+			<groupId>org.openapitools</groupId>
+			<artifactId>jackson-databind-nullable</artifactId>
+			<version>0.2.6</version>
+		</dependency>
+
+
+		<!-- Test -->
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-test</artifactId>
